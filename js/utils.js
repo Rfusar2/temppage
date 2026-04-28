@@ -1,6 +1,4 @@
 "use strict";
-//IUBENDA
-(function (w,d) {var loader = function () {var s = d.createElement("script"), tag = d.getElementsByTagName("script")[0]; s.src="https://cdn.iubenda.com/iubenda.js"; tag.parentNode.insertBefore(s,tag);}; if(w.addEventListener){w.addEventListener("load", loader, false);}else if(w.attachEvent){w.attachEvent("onload", loader);}else{w.onload = loader;}})(window, document);
 
 
 
@@ -18,7 +16,7 @@ class TAG_HTML {
 
 class IubendaPrivacy{
     constructor(){
-        this.obj = new TAG_HTML("a").class(["iubenda-black","no-brand","iubenda-noiframe","iubenda-embed"]).props({href:"https://www.iubenda.com/privacy-policy/59936397", title: "Privacy Policy ", textContent: "Privacy Policy"}).style({marginLeft: "10px"}).obj
+        this.obj = new TAG_HTML("a").class(["iubenda-black","no-brand","iubenda-noiframe","iubenda-embed"]).props({target:"_blank", href:"https://www.iubenda.com/privacy-policy/59936397", title: "Privacy Policy ", textContent: "Privacy Policy"}).style({marginLeft: "10px"}).obj
     }
 }
 

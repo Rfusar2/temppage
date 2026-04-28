@@ -1,4 +1,6 @@
 #page.policy{
+    height: 100%;
+    width: 100%;
     max-height: 100%;
     max-width: 100%;
 }
@@ -6,10 +8,14 @@ body.policy{
     overflow-y: auto;
     color: #000;
     background: #fff;
-    position:relative
+    position:relative;
+    height: 100%;
+    width: 100%;
+    max-height: 100%;
+    max-width: 100%;
 }
 
-#page footer {
+#footer-page-policy {
     width: 100%;
     display: grid;
     grid-template-columns: 33% 34% 33%;
@@ -17,7 +23,7 @@ body.policy{
     border-top: 1px solid #0004;
 }
 
-#page footer div{
+#footer-page-policy div{
     display: flex;
     justify-content: center;
     align-items: center;
@@ -94,13 +100,26 @@ body.policy{
 
 .container-btn-accept {
     width: 90%;
-    position: relative;
-    height: 50px;
+    height: 100px;
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    align-items: center;
 }
 .container-btn-accept > button {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
+   color: #fff;
+   border-radius: 5px;
+   border:none;
+   width: 80px;
+   height: 30px;
+   cursor: pointer;
+   background: green;
+   margin-left: 100px;
+}
+
+#result-accept {
+    font-size: .7rem;
+    color: red
 }
 
 /* window */
@@ -146,13 +165,3 @@ body .screen-t-c{
 }
 
 
-#dpa h1 {
-    font-size: 1.1rem;
-}
-#dpa h2 {
-    font-size: .9rem;
-}
-
-#dpa li, #dpa p {
-    font-size: .6rem;
-}

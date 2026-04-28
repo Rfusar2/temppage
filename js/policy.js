@@ -15,51 +15,48 @@ class PolicyPage {
         page.append(this.container)
         this.main = new Main().id("main-page-policy").obj
 
-        //this.footer = new Footer().id("footer-page-policy").obj
-        //this.setFooter()
+        this.footer = new Footer().id("footer-page-policy").obj
+        this.setFooter()
 
         const container_check = new Container().class(["section"]).obj
         const c_check = new Container().id("checks-container").obj
 
-        //this.getGDPR(c_check)
-        //container_check.append(c_check)
-        //this.main.append(container_check)
+        this.getGDPR(c_check)
+        container_check.append(c_check)
+        this.main.append(container_check)
 
-        this.container.append(this.main)//, this.footer)
+        this.container.append(this.main, this.footer)
 
-        //this.setContent(this.d1, "Termini e Condizioni d’Uso", "t-u")
         this.setContent(DATA_2, "Data Processing Agreement (DPA)", "dpa")
 
-        //const btn_cont = new Container().class(["container-btn-accept"]).obj
-        //const btn_accept = new Button().class(["btn", "btn-primary"]).props({
-        //    textContent: "Accetto"
-        //}).obj
-        //btn_cont.append(btn_accept)
-        //this.main.append(btn_cont)
+        const btn_cont = new Container().class(["container-btn-accept"]).obj
+        const btn_accept = new Button().props({
+            textContent: "Accetto"
+        }).obj
+        this.result = new TAG_HTML("span").id("result-accept").obj
+        btn_cont.append(btn_accept, this.result)
+        this.main.append(btn_cont)
 
-        //btn_accept.addEventListener("click", ()=>{
-        //    if(!this.checkboxies[0].checked){
-        //        new Popup(
-        //            "Devi accettare la Informativa privarcy",
-        //            "KO"
-        //        )
-        //        return
-        //    }
-        //    if(!this.checkboxies[1].checked){
-        //        new Popup(
-        //            "Devi accettare trattamento dei dati personali",
-        //            "KO"
-        //        )
-        //        return
-        //    }
-        //    if(!this.checkboxies[2].checked){
-        //        new Popup(
-        //            "Devi accettare i termini e le condizioni",
-        //            "KO"
-        //        )
-        //        return
-        //    }
-        //})
+        btn_accept.addEventListener("click", ()=>{
+            const correct = this.checkboxies[0].checked && this.checkboxies[1].checked && this.checkboxies[2].checked
+            this.result.textContent = ""
+            if(!this.checkboxies[0].checked){
+                this.result.textContent += "Devi accettare l'informativa Privacy"
+            }
+            if(!this.checkboxies[1].checked){
+                this.result.textContent += ", Devi accettare trattamento dei dati personali"
+            }
+            if(!this.checkboxies[2].checked){
+                this.result.textContent += ", Devi accettare i termini e le condizioni"
+            }
+
+            if(correct){
+                btn_accept.textContent = "Accettato"
+                btn_accept.style.opacity = "0.5"
+                btn_accept.style.pointerEvents = "none"
+            }
+        })
+
     }
 
     setFooter(){
@@ -152,6 +149,3 @@ class PolicyPage {
     }
 
 }
-
-
-new PolicyPage()
