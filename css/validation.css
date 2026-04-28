@@ -1,0 +1,138 @@
+:root {
+    --bg-card: #1A1B24;
+    --bg-body: linear-gradient(to top, #3A4154, #232330);
+    --color-text: #fff;
+    --light-blue: #5ED3EC;
+    --error: #FA020F;
+}
+
+
+@keyframes init {
+    from {
+        opacity: 0;
+        transform: translateY(-5%);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0%);
+    }
+}
+
+body {
+    font-family: 'Inter', 'Roboto', 'Helvetica Neue', Arial, sans-serif;;
+    color: var(--color-text);
+    max-height: 100vh;
+    max-width: 100vw;
+    background: var(--bg-body);
+}
+
+#page{
+    max-height: 100%;
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#card {
+    background: var(--bg-card);
+    height: 500px;
+    width: 500px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 3px #0007;
+    position: relative;
+    opacity: 0;
+    animation: init 1s ease forwards;
+}
+
+#card-user{
+    display: grid;
+    grid-template-rows: 30% 80% 10%;
+    height: 100%;
+    width: 100%;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container-input {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#user-inputs{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.mandatory {
+    color: var(--error);
+    margin-left: 7px;
+}
+
+input {
+    color: var(--color-text);
+    background: transparent;
+    border:none;
+    border-bottom: 1px solid var(--light-blue);
+    outline: none;
+    padding: 5px;
+}
+
+section {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    padding-bottom: 20px;
+}
+
+.btn {
+    height: max-content;
+    width: max-content;
+    position: absolute;
+    padding: 7px 15px;
+    border-radius: 5px;
+    border: 2px solid var(--light-blue);
+    background: transparent;
+    color: var(--light-blue);
+    transition: 300ms;
+    cursor: pointer;
+}
+
+.btn#submit{
+    bottom: 20px;
+    right: 20px;
+}
+.btn#prec{
+    bottom: 20px;
+    left: 20px;
+    display: none;
+}
+
+
+.btn:hover{
+    background: #47DCF4;
+    color: var(--color-text);
+}
+
+label{
+    transition: 300ms;
+    font-size: .8rem;
+}
+
+#type-registration{
+    padding: 3px 5px;
+    outline: none;
+    color: var(--color-text);
+    background: transparent;
+    border: none;
+}
+
+#type-registration > option {
+    color: #000;
+}
