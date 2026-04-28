@@ -2,7 +2,6 @@ const COMPANY_PIVA = "CHE-250.129.306"
 const COMPANY_NAME = "Nemesis Solutions AG"
 const COMPANY_PHONE = "+39 334 58 33 917"
 
-
 class PolicyPage {
     constructor(){
         const page= SELECT.one("#page")
@@ -21,21 +20,20 @@ class PolicyPage {
         const container_check = new Container().class(["section"]).obj
         const c_check = new Container().id("checks-container").obj
 
-        this.getGDPR(c_check)
-        container_check.append(c_check)
-        this.main.append(container_check)
-
         this.container.append(this.main, this.footer)
 
         this.setContent(DATA_2, "Data Processing Agreement (DPA)", "dpa")
 
         const btn_cont = new Container().class(["container-btn-accept"]).obj
-        const btn_accept = new Button().props({
-            textContent: "Accetto"
-        }).obj
+        const btn_accept = new Button().props({ textContent: "Accetto" }).obj
+
         this.result = new TAG_HTML("span").id("result-accept").obj
         btn_cont.append(btn_accept, this.result)
         this.main.append(btn_cont)
+
+        this.getGDPR(c_check)
+        container_check.append(c_check)
+        this.main.append(container_check)
 
         btn_accept.addEventListener("click", ()=>{
             const correct = this.checkboxies[0].checked && this.checkboxies[1].checked && this.checkboxies[2].checked
@@ -57,6 +55,8 @@ class PolicyPage {
             }
         })
 
+
+
     }
 
     setFooter(){
@@ -74,7 +74,7 @@ class PolicyPage {
         const container = new Container().class(["section"]).obj
         const c_check = new Container().id(id).obj
         const header = new Header().obj
-        const main = new Main().obj
+        const main = new Main().id("policy-main-section").obj
         const text = new Title().props({textContent: title}).class(["title-section"]).obj
         header.append(text)
 
@@ -149,3 +149,5 @@ class PolicyPage {
     }
 
 }
+
+new PolicyPage()

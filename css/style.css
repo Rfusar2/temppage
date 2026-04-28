@@ -1,50 +1,93 @@
+.disabled {
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.actve {
+    pointer-events: auto;
+    opacity: 1;
+}
+
 #page.policy{
-    height: 100%;
-    width: 100%;
-    max-height: 100%;
-    max-width: 100%;
-}
-body.policy{
-    overflow-y: auto;
-    color: #000;
-    background: #fff;
-    position:relative;
-    height: 100%;
-    width: 100%;
-    max-height: 100%;
-    max-width: 100%;
+    color: #fff;
 }
 
-#footer-page-policy {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 33% 34% 33%;
-    height: 100px;
-    border-top: 1px solid #0004;
-}
-
-#footer-page-policy div{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-
-#page footer {}
-
-#container-page-polidy{
-}
-
-#main-page-policy{
+#container-item-section {
+    max-height: 180px;
     overflow-y: auto;
     scrollbar-width: thin;  /* auto | thin | none */
     scrollbar-color: var(--light-blue) transparent;
-} 
+    border: 1px solid #fff2;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+#container-policy-section {
+    padding-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#card-policy {
+    background: var(--bg-card);
+    width: 900px;
+    height: 600px;
+    border-radius: 5px;
+    border: 1px solid #fff2;
+    box-shadow: 2px 4px 6px #0004;
+    padding: 20px;
+    position: relative;
+}
+
+#section-status-policy-dpa{
+    padding: 0;
+    padding-top: 30px;
+}
+:root{
+    --dark-bg-success-badge: #1b322b;
+    --dark-text-success-badge: #029964;
+    --dark-bg-error-badge: #362525;
+    --dark-text-error-badge: #b4483e;
+}
+
+#status-policy-dpa.ok{
+    background: var(--dark-bg-success-badge);
+    border: 1px solid var(--dark-text-success-badge);
+}
+#status-policy-dpa.ko{
+    background: var(--dark-bg-error-badge);
+    border: 1px solid var(--dark-text-error-badge);
+}
+#status-policy-dpa.ko > span, #status-policy-dpa.ko > i {
+    color: var(--dark-text-error-badge);
+}
+#status-policy-dpa.ok > span, #status-policy-dpa.ok > i {
+    color: var(--dark-text-success-badge);
+}
+
+#status-policy-dpa{
+    padding: 5px 10px;
+    width: 100px;
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+}
+#status-policy-dpa span {
+    margin-left: 15px;
+    font-weight: 600;
+}
+#status-policy-dpa span, #status-policy-dpa i {
+    font-size: .8rem;
+
+}
+
 .section{
     width: 100%;
-    height: 100%;
+    max-height: 300px;
     display: flex;
     justify-content: center;
+    overflow-y: auto
 }
 
 #checks-container{
@@ -55,12 +98,13 @@ body.policy{
     padding-top: 20px;
 }
 
-#checks-container .box { 
+#card-policy .box { 
     display: flex;
     flex-direction: column;
     justify-content: center;
+    font-size: .8rem;
 }
-#checks-container .box b { 
+#card-policy .box b { 
     color: red; 
     padding-left: 6px;
     padding-right: 3px;
@@ -84,10 +128,6 @@ body.policy{
 }
 .btn-tc:hover {
     background: #000; 
-}
-
-.title-section{
-    padding-top: 40px;
 }
 
 #t-u{
@@ -137,8 +177,8 @@ body .screen-t-c{
 }
 
 .screen-t-c .container-t-c {
-    width: 90%;
-    height: 90%;
+    width: 70%;
+    height: 60%;
     border-radius: 5px;
     border: 1px solid #0002;
     background: #fff;
@@ -159,9 +199,9 @@ body .screen-t-c{
    cursor: pointer;
 }
 
-.screen-t-c .container-t-c > main {
-    max-height: 80%;
-    overflow: auto;
+#send-policy{
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
 }
-
 
